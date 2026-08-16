@@ -19,7 +19,6 @@ function DepartmentsPage() {
   const [showForm, setShowForm] = useState<boolean>(false);
   const [editing, setEditing] = useState<Department | null>(null);
   const [nombre, setNombre] = useState<string>('');
-  const [encargado, setEncargado] = useState<string>('');
   const [cantidadEmpleados, setCantidadEmpleados] = useState<number>(0);
   const [presupuesto, setPresupuesto] = useState<number>(0);
   const [ubicacion, setUbicacion] = useState<string>('');
@@ -46,14 +45,13 @@ function DepartmentsPage() {
 
   const handleStartCreate = () => {
     setEditing(null);
-    setNombre(''); setEncargado(''); setCantidadEmpleados(0); setPresupuesto(0); setUbicacion(''); setEstado('activo');
+    setNombre(''); setCantidadEmpleados(0); setPresupuesto(0); setUbicacion(''); setEstado('activo');
     setShowForm(true);
   };
 
   const handleEdit = (dept: Department) => {
     setEditing(dept);
     setNombre(dept.nombre);
-    setEncargado(dept.encargado);
     setCantidadEmpleados(dept.cantidadEmpleados);
     setPresupuesto(dept.presupuesto);
     setUbicacion(dept.ubicacion);
@@ -63,7 +61,7 @@ function DepartmentsPage() {
 
   const resetForm = () => {
     setEditing(null);
-    setNombre(''); setEncargado(''); setCantidadEmpleados(0); setPresupuesto(0); setUbicacion(''); setEstado('activo');
+    setNombre(''); setCantidadEmpleados(0); setPresupuesto(0); setUbicacion(''); setEstado('activo');
     setShowForm(false);
   };
 
@@ -72,11 +70,11 @@ function DepartmentsPage() {
     setSaving(true);
     try {
       if (editing) {
-        const dto: UpdateDepartmentDto = { nombre, encargado, cantidadEmpleados, presupuesto, ubicacion, estado };
+        const dto: UpdateDepartmentDto = { nombre, cantidadEmpleados, presupuesto, ubicacion, estado };
         const updated = await updateDepartment(editing.id, dto);
         if (updated) setDepartments(prev => prev.map(p => p.id === updated.id ? updated! : p));
       } else {
-        const dto: CreateDepartmentDto = { nombre, encargado, cantidadEmpleados, presupuesto, ubicacion, estado };
+        const dto: CreateDepartmentDto = { nombre, cantidadEmpleados, presupuesto, ubicacion, estado };
         const created = await createDepartment(dto);
         setDepartments(prev => [...prev, created]);
       }
@@ -138,9 +136,6 @@ function DepartmentsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
             <FormField label="Nombre *">
               <input value={nombre} onChange={e => setNombre(e.target.value)} style={{ padding: '8px 12px', borderRadius: 6, border: '1px solid #cbd5e1' }} />
-            </FormField>
-            <FormField label="Encargado *">
-              <input value={encargado} onChange={e => setEncargado(e.target.value)} style={{ padding: '8px 12px', borderRadius: 6, border: '1px solid #cbd5e1' }} />
             </FormField>
             <FormField label="Cantidad de empleados">
               <input type="number" value={cantidadEmpleados} onChange={e => setCantidadEmpleados(Number(e.target.value))} style={{ padding: '8px 12px', borderRadius: 6, border: '1px solid #cbd5e1' }} />
